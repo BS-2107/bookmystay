@@ -1,0 +1,78 @@
+import java.util.HashMap;
+import java.util.Map;
+
+/**
+ * UseCase3InventorySetup
+ *
+ * This program demonstrates centralized room inventory management
+ * using a HashMap. It replaces scattered availability variables
+ * with a single source of truth inside the RoomInventory class.
+ *
+ * @author NEON
+ * @version 3.1
+ */
+
+// Handles room availability in a centralized way
+class RoomInventory {
+    private HashMap<String, Integer> inventory;
+
+    // Constructor initializes room availability
+    public RoomInventory() {
+        inventory = new HashMap<>();
+
+        inventory.put("Single Room", 5);
+        inventory.put("Double Room", 3);
+        inventory.put("Suite Room", 2);
+    }
+
+    // Get availability of a specific room type
+    public int getAvailability(String roomType) {
+        return inventory.getOrDefault(roomType, 0);
+    }
+
+    // Update availability of a specific room type
+    public void updateAvailability(String roomType, int newCount) {
+        if (inventory.containsKey(roomType) && newCount >= 0) {
+            inventory.put(roomType, newCount);
+        } else {
+            System.out.println("Invalid room type or count.");
+        }
+    }
+
+    // Display all inventory
+    public void displayInventory() {
+        System.out.println("Current Room Inventory:");
+        for (Map.Entry<String, Integer> entry : inventory.entrySet()) {
+            System.out.println(entry.getKey() + " -> " + entry.getValue() + " rooms available");
+        }
+    }
+}
+
+// Main class
+public class UseCase3InventorySetup {
+
+    public static void main(String[] args) {
+        System.out.println("===== Book My Stay App =====");
+        System.out.println("Version: 3.1\n");
+
+        // Initialize centralized inventory
+        RoomInventory inventory = new RoomInventory();
+
+        // Display initial inventory
+        inventory.displayInventory();
+
+        System.out.println("\nChecking availability:");
+        System.out.println("Single Room: " + inventory.getAvailability("Single Room"));
+        System.out.println("Double Room: " + inventory.getAvailability("Double Room"));
+        System.out.println("Suite Room: " + inventory.getAvailability("Suite Room"));
+
+        // Controlled update
+        System.out.println("\nUpdating Double Room availability to 4...\n");
+        inventory.updateAvailability("Double Room", 4);
+
+        // Display updated inventory
+        inventory.displayInventory();
+
+        System.out.println("\n===== End of Application =====");
+    }
+}
